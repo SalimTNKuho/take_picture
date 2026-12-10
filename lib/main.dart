@@ -1,14 +1,6 @@
 import 'dart:io';
-import 'package:image_picker/image_picker.dart';
-import 'package:camera/camera.dart';
 import 'package:material_ui/material_ui.dart';
-
-// JALANKAN LEWAT EMULATOR MOBILE
-// BUKAN LEWAT EMU  CHROME,
-// DIKARENAKAN EMU CHROME TIDAK ADA CAMERA
-
-// Note: Pastikan Emu Mobile RAM-nya diubah menjadi 4GB+
-// Supaya bisa lebih cepat dijalankan/running
+import 'package:image_picker/image_picker.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,13 +8,11 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
-
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Take Picture',
       debugShowCheckedModeBanner: false,
+      title: 'Take Picture',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
         useMaterial3: true,
@@ -34,9 +24,7 @@ class MyApp extends StatelessWidget {
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key, required this.title});
-
   final String title;
-
   @override
   State<HomeScreen> createState() => _HomeScreenState();
 }
@@ -44,39 +32,38 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String _imageFile = '';
   final picker = ImagePicker();
-
   Future<void> _getImage(ImageSource source) async {
     final pickedFile = await picker.pickImage(source: source);
-    if(pickedFile != null) {
+    if (pickedFile != null) {
       setState(() {
         _imageFile = pickedFile.path;
       });
     }
   }
-
   void _showPicker() {
     showModalBottomSheet(
       context: context,
-      builder: (BuildContext context){
+      builder: (BuildContext context) {
         return Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
-            ListTile(
+            const ListTile(
               title: Text(
                 'Image Source',
                 style: TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
             ListTile(
-              leading: Icon(Icons.photo_library),
-              title: Text('Gallery'),
+              leading: const Icon(Icons.photo_library),
+              title: const Text('Gallery'),
               onTap: () {
                 Navigator.of(context).pop();
                 _getImage(ImageSource.gallery);
               },
             ),
             ListTile(
-              leading: Icon(Icons.photo_camera),
-              title: Text('Camera'),
+              leading: const Icon(Icons.photo_camera),
+              title: const Text('Camera'),
               onTap: () {
                 Navigator.of(context).pop();
                 _getImage(ImageSource.camera);
@@ -93,8 +80,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: Text(widget.title),
-        backgroundColor: Theme.of(context)
-            .colorScheme.inversePrimary,
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -102,16 +88,16 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             _imageFile.isNotEmpty
                 ? Image.file(
-                    File(_imageFile),
-                    height: 250,
-                    width: double.infinity,
-                    fit: BoxFit.cover,
-                  )
+              File(_imageFile),
+              height: 250,
+              width: double.infinity,
+              fit: BoxFit.cover,
+            )
                 : Container(
-                    color: Colors.grey,
-                    height: 250,
-                    width: double.infinity,
-                  ),
+              color: Colors.grey,
+              height: 250,
+              width: double.infinity,
+            ),
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: _showPicker,
