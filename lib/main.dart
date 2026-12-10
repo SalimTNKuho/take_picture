@@ -7,6 +7,9 @@ import 'package:material_ui/material_ui.dart';
 // BUKAN LEWAT EMU  CHROME,
 // DIKARENAKAN EMU CHROME TIDAK ADA CAMERA
 
+// Note: Pastikan Emu Mobile RAM-nya diubah menjadi 4GB+
+// Supaya bisa lebih cepat dijalankan/running
+
 void main() {
   runApp(const MyApp());
 }
